@@ -1,0 +1,89 @@
+managed implementation in class ZBP_R_RAP_AUTO_15 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_RAP_AUTO_15 alias ZrRapAuto15
+persistent table ZRAP_AUTO_15
+extensible
+draft table ZRAP_AUTO_15_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly ) // hace que el campo solo se de lectura
+   Vehiculouuid,
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt,
+   estado;
+
+  field ( numbering : managed )
+   Vehiculouuid;
+
+
+  create;
+  update;
+  delete;
+
+    determination monedaeuro on modify
+  {
+    create;
+  }
+
+    determination EstadoInicial on modify
+  {
+    create;
+  }
+
+    validation ValidarPrecio on save // Comprueba al darle a salva
+  {
+    create;
+    field Precio;
+  }
+
+  determine action ComprobarPrecio // Comprueba al modificar
+  {
+    validation ValidarPrecio;
+  }
+
+  action DuplicarPrecio result [1] $self;
+  action aplicardescuento result [1] $self;
+  action Reservar result [1] $self;
+  action Vender result [1] $self;
+
+ side effects   // Comprobaciones al cambio del foco
+  {
+    determine action ComprobarPrecio
+    executed on field Precio
+    affects messages;
+  }
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZRAP_AUTO_15 corresponding extensible
+  {
+    Vehiculouuid = VEHICULOUUID;
+    Matricula = MATRICULA;
+    Bastidor = BASTIDOR;
+    Marca = MARCA;
+    Modelo = MODELO;
+    Aniofabricacion = ANIOFABRICACION;
+    Kilometros = KILOMETROS;
+    Combustible = COMBUSTIBLE;
+    Potenciacv = POTENCIACV;
+    Precio = PRECIO;
+    Moneda = MONEDA;
+    Estado = ESTADO;
+    LocalCreatedBy = LOCAL_CREATED_BY;
+    LocalCreatedAt = LOCAL_CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

@@ -1,0 +1,12 @@
+@EndUserText.label: 'prueba'
+@MappingRole: true
+define role Z15_AGENCY {
+    grant
+        select
+            on
+                Z15_AGENCY
+                    where
+                        ( AgencyId ) = aspect pfcg_auth( /lrn/agcy, /lrn/agcy ,actvt = '03')
+                        ;
+                        
+}

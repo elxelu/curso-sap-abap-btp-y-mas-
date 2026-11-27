@@ -1,0 +1,4 @@
+INTERFACE zif_figura_15 PUBLIC.
+  METHODS calcular_area
+    RETURNING VALUE(rv_area) TYPE i.
+ENDINTERFACE.

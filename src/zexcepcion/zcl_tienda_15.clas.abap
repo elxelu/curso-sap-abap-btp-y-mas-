@@ -1,0 +1,21 @@
+CLASS zcl_tienda_15 DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+  DATA mt_catalogo TYPE string_table.
+ENDCLASS.
+
+
+
+CLASS ZCL_TIENDA_15 IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+  ENDMETHOD.
+ENDCLASS.

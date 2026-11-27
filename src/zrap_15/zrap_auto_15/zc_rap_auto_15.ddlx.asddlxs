@@ -1,0 +1,255 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Vehiculouuid'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Vehiculouuid'
+annotate view ZC_RAP_AUTO_15 with
+{
+  @UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 10 , 
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @EndUserText.label: 'Vehiculouuid'
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'Vehiculouuid'
+  },
+   {
+    type: #FOR_ACTION,
+    dataAction: 'DuplicarPrecio',
+    label: 'Duplicar precio',
+    position: 5
+  },
+     {
+    type: #FOR_ACTION,
+    dataAction: 'Reservar',
+    label: 'Reservar',
+    position: 5
+  },
+       {
+    type: #FOR_ACTION,
+    dataAction: 'Vender',
+    label: 'Vender',
+    position: 5
+  } ]
+  @UI.lineItem: [ {
+    position: 10 , 
+    label: 'Vehiculouuid'
+  },
+   {
+    type: #FOR_ACTION,
+    dataAction: 'DuplicarPrecio',
+    label: 'Duplicar precio',
+    position: 5
+  } ,
+     {
+    type: #FOR_ACTION,
+    dataAction: 'Aplicardescuento',
+    label: 'Aplicardescuento',
+    position: 5
+  }
+  ]
+  @UI.selectionField: [ {
+    position: 10 
+  } ]
+  Vehiculouuid;
+  
+  @EndUserText.label: 'Matricula'
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'Matricula'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 , 
+    label: 'Matricula'
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+  Matricula;
+  
+  @EndUserText.label: 'Bastidor'
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'Bastidor'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 , 
+    label: 'Bastidor'
+  } ]
+  @UI.selectionField: [ {
+    position: 30 
+  } ]
+  Bastidor;
+  
+  @EndUserText.label: 'Marca'
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'Marca'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 , 
+    label: 'Marca'
+  } ]
+  @UI.selectionField: [ {
+    position: 40 
+  } ]
+  Marca;
+  
+  @EndUserText.label: 'Modelo'
+  @UI.identification: [ {
+    position: 50 , 
+    label: 'Modelo'
+  } ]
+  @UI.lineItem: [ {
+    position: 50 , 
+    label: 'Modelo'
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  Modelo;
+  
+  @EndUserText.label: 'Aniofabricacion'
+  @UI.identification: [ {
+    position: 60 , 
+    label: 'Aniofabricacion'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 , 
+    label: 'Aniofabricacion'
+  } ]
+  @UI.selectionField: [ {
+    position: 60 
+  } ]
+  Aniofabricacion;
+  
+  @EndUserText.label: 'Kilometros'
+  @UI.identification: [ {
+    position: 70 , 
+    label: 'Kilometros'
+  } ]
+  @UI.lineItem: [ {
+    position: 70 , 
+    label: 'Kilometros'
+  } ]
+  @UI.selectionField: [ {
+    position: 70 
+  } ]
+  Kilometros;
+  
+  @EndUserText.label: 'Combustible'
+  @UI.identification: [ {
+    position: 80 , 
+    label: 'Combustible'
+  } ]
+  @UI.lineItem: [ {
+    position: 80 , 
+    label: 'Combustible'
+  } ]
+  @UI.selectionField: [ {
+    position: 80 
+  } ]
+  Combustible;
+  
+  @EndUserText.label: 'Potenciacv'
+  @UI.identification: [ {
+    position: 90 , 
+    label: 'Potenciacv'
+  } ]
+  @UI.lineItem: [ {
+    position: 90 , 
+    label: 'Potenciacv'
+  } ]
+  @UI.selectionField: [ {
+    position: 90 
+  } ]
+  Potenciacv;
+  
+  @EndUserText.label: 'Precio'
+  @UI.identification: [ {
+    position: 100 , 
+    label: 'Precio'
+  } ]
+  @UI.lineItem: [ {
+    position: 100 , 
+    label: 'Precio'
+  } ]
+  @UI.selectionField: [ {
+    position: 100 
+  } ]
+  Precio;
+  
+  @EndUserText.label: 'Estado'
+  @UI.identification: [ {
+    position: 110 , 
+    label: 'Estado'
+  } ]
+  @UI.lineItem: [ {
+    position: 110 , 
+    label: 'Estado'
+  } ]
+  @UI.selectionField: [ {
+    position: 110 
+  } ]
+  Estado;
+  
+
+//  @UI.identification: [ {
+//    position: 120 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 120 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 120 
+//  } ]
+//  LocalCreatedBy;
+//  
+//  @UI.identification: [ {
+//    position: 130 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 130 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 130 
+//  } ]
+//  LocalCreatedAt;
+//  
+//  @UI.identification: [ {
+//    position: 140 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 140 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 140 
+//  } ]
+//  LocalLastChangedBy;
+//  
+//  @UI.identification: [ {
+//    position: 150 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 150 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 150 
+//  } ]
+//  LocalLastChangedAt;
+//  
+//  @UI.identification: [ {
+//    position: 160 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 160 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 160 
+//  } ]
+//  LastChangedAt;
+}

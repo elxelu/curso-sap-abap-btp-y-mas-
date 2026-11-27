@@ -1,0 +1,56 @@
+managed implementation in class ZBP_R_Z15TRAVEL unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_Z15TRAVEL alias ZrZ15travel
+persistent table ZZ15TRAVEL
+extensible
+draft table ZZ15TRAVEL_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   TravelUUID,
+   CreatedAt,
+   CreatedBy,
+   LastChangedAt,
+   LastChangedBy,
+   LocalLastChangedAt,
+   Status;
+
+  field ( numbering : managed )
+   TravelUUID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  determination  setInitialStatus on save {
+  create;
+  }
+
+  mapping for ZZ15TRAVEL corresponding extensible
+  {
+    TravelUUID = TRAVEL_UUID;
+    AgencyID = AGENCY_ID;
+    TravelID = TRAVEL_ID;
+    Description = DESCRIPTION;
+    StartDate = START_DATE;
+    EndDate = END_DATE;
+    Status = STATUS;
+    CreatedAt = CREATED_AT;
+    CreatedBy = CREATED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

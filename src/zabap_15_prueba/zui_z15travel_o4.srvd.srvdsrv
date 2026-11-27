@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_Z15TRAVEL'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_Z15TRAVEL'
+  }
+}
+define service ZUI_Z15TRAVEL_O4 provider contracts odata_v4_ui {
+  expose ZC_Z15TRAVEL;
+}

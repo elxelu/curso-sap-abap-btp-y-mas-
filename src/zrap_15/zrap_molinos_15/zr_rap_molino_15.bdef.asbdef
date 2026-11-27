@@ -1,0 +1,88 @@
+managed implementation in class ZBP_R_RAP_MOLINO_15 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_RAP_MOLINO_15 alias ZrRapMolino15
+persistent table ZRAP_MOLINO_15
+extensible
+draft table ZRAP_MOLINO_15_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   MolinoID,
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   MolinoID;
+
+  field ( mandatory : create,
+  readonly : update  ) // obliga a que estos campos esten rellenos
+   Nombre,
+   fabricante;
+
+
+  create;
+  update;
+  delete;
+
+
+
+  validation ValidarPotencia on save { // comprueba al guardar
+  create;
+  field PotenciaKw;
+}
+determine action ComprobarPotencia {
+  validation ValidarPotencia ;
+}
+
+  validation Validarfecha on save { //comprueba al guardar
+  create;
+  field FechaInst;
+}
+determine action ComprobarFecha {
+  validation ValidarFecha;
+}
+
+determination AsignarEstado on save {
+  create;
+}
+
+action MultiplicarPotencia result [1] $self;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+
+draft determine action Prepare {
+  validation ValidarPotencia;
+}
+
+  mapping for ZRAP_MOLINO_15 corresponding extensible
+  {
+    MolinoID = MOLINO_ID;
+    Nombre = NOMBRE;
+    Fabricante = FABRICANTE;
+    Modelo = MODELO;
+    Ubicacion = UBICACION;
+    PotenciaKw = POTENCIA_KW;
+    AlturaM = ALTURA_M;
+    FechaInst = FECHA_INST;
+    Estado = ESTADO;
+    Responsable = RESPONSABLE;
+    CodigoInterno = CODIGO_INTERNO;
+    Observaciones = OBSERVACIONES;
+    LocalCreatedBy = LOCAL_CREATED_BY;
+    LocalCreatedAt = LOCAL_CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

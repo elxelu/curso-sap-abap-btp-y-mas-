@@ -1,0 +1,24 @@
+projection implementation in class ZBP_C_RAP_AUTO_15 unique;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+define behavior for ZC_RAP_AUTO_15 alias ZcRapAuto15
+extensible
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use action ComprobarPrecio;
+  use action DuplicarPrecio;
+   use action Aplicardescuento;
+   use action reservar;
+}
